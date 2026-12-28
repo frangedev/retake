@@ -1,8 +1,8 @@
 # Retake
 
-Code-first music studio. Your agent writes every song as a program. The notes, the instruments and even the singing voice are code, with no samples. You listen and mark a moment, your coding agent changes the song, and you hear the change while the song plays. `B` plays the version from before, `X` takes the change back.
+The original Retake is a code-first music studio. Your agent writes every song as a program. The notes, the instruments and even the singing voice are code, with no samples. You listen and mark a moment, your coding agent changes the song, and you hear the change while the song plays. `B` plays the version from before, `X` takes the change back.
 
-This tree is the Rust conversion of Retake. Songs keep their JSON data and live instrument code as `instruments/*.rs`. The programs that run are the Rust binaries.
+This repository is that studio converted to Rust. The conversion is for testing the original design on a stable stack, and for faster builds, iteration, and day-to-day work. Songs keep their JSON data and live instrument code as `instruments/*.rs`. The programs that run are the Rust binaries. Native C audio and MIDI stay in place.
 
 ![Retake studio with How Low 60s](docs/img/studio.png)
 
