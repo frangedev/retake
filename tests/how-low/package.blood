@@ -1,6 +1,0 @@
-Package {
-    name: "song.how_low"
-    version: "0.1.0"
-    entry: "song.how_low.main"
-    deps: [Dep { name: "retake.song" }, Dep { name: "retake.engine" } ]
-}

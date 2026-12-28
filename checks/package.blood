@@ -1,5 +1,0 @@
-Package {
-    name: "retake.checks"
-    version: "0.1.0"
-    deps: [Dep { name: "retake.mixer" }]
-}

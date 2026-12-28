@@ -1,7 +1,0 @@
-/// Test-only background mode. See background.m.
-namespace retake.app
-
-pub extern service Background {
-    fn wanted() -> u64 = "retake_bg_wanted";
-    fn order_back() = "retake_bg_order_back";
-}

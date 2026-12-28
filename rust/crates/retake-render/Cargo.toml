@@ -1,0 +1,15 @@
+[package]
+name = "retake-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "retake-render"
+path = "src/main.rs"
+
+[dependencies]
+retake-engine = { workspace = true }
+retake-instruments = { workspace = true }
+retake-song = { workspace = true }
+retake-cli = { path = "../retake-cli" }

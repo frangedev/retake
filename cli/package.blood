@@ -1,5 +1,0 @@
-Package {
-    name: "retake.cli"
-    version: "0.1.0"
-    deps: [Dep { name: "retake.song" }, Dep { name: "retake.engine" }, Dep { name: "retake.checks" }, Dep { name: "retake.mixer" }]
-}

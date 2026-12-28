@@ -1,6 +1,0 @@
-Package {
-    name: "retake.appsim"
-    version: "0.1.0"
-    entry: "retake.appsim.main"
-    deps: [Dep { name: "retake.song" }]
-}

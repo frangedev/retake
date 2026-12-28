@@ -1,5 +1,3 @@
-.blood/
-.blood-*/
 build/
 __pycache__/
 .DS_Store
@@ -12,3 +10,4 @@ songs/*/export/
 songs/*/proposals.json
 smoke/
 .wrangler/
+rust/target/

@@ -1,0 +1,22 @@
+[package]
+name = "retake-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "retake-app"
+path = "src/main.rs"
+
+[dependencies]
+retake-song = { workspace = true }
+retake-engine = { workspace = true }
+retake-instruments = { workspace = true }
+retake-mixer = { workspace = true }
+retake-cli = { path = "../retake-cli" }
+eframe = "0.36"
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[build-dependencies]
+cc = "1"

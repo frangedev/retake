@@ -1,5 +1,0 @@
-Package {
-    name: "retake.engine"
-    version: "0.1.0"
-    deps: [Dep { name: "retake.song" } ]
-}

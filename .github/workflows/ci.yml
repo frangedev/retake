@@ -12,10 +12,6 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-defaults:
-  run:
-    shell: bash
-
 jobs:
   test:
     name: ${{ matrix.name }}
@@ -30,66 +26,27 @@ jobs:
           - { name: Linux arm64, os: ubuntu-24.04-arm }
           - { name: Windows x86-64, os: windows-2025 }
     env:
-      RETAKE_BACKGROUND: "1"
-      BLOOD_TOOLCHAIN_AUTO: "1"
+      RETAKE_ROOT: ${{ github.workspace }}
+      RETAKE_AUDIO: null
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/cache@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
         with:
-          path: |
-            ~/.cache/blood
-            ~/AppData/Local/blood/cache
-          key: blood-${{ matrix.os }}-${{ hashFiles('package.lock', 'workspace.blood') }}-${{ github.sha }}
-          restore-keys: blood-${{ matrix.os }}-${{ hashFiles('package.lock', 'workspace.blood') }}-
+          workspaces: rust
 
       - name: Linux packages
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -yqq --no-install-recommends $(sh docs/install.sh --linux-packages) mesa-vulkan-drivers xvfb
-          sudo sh docs/install.sh --gpu-library
+          sudo apt-get install -yqq --no-install-recommends build-essential pkg-config libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev
 
-      # The same installer that people use, on the checkout.
-      - name: Install (macOS, Linux)
-        if: runner.os != 'Windows'
-        run: |
-          sh docs/install.sh
-          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: Test
+        working-directory: rust
+        run: cargo test --workspace
 
-      - name: Install (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          ./docs/install.ps1
-          "$env:LOCALAPPDATA\Programs\Blood\bin" >> $env:GITHUB_PATH
-
-      - name: Check
-        run: blood check
-
-      - name: Unit tests
-        run: blood test
-
-      - name: End-to-end tests
-        if: runner.os != 'Windows'
-        run: python3 tests/e2e.py
-
-      - name: The window, the sound and the first start
-        run: |
-          if [ "$RUNNER_OS" = Linux ]; then run="xvfb-run -a"; fi
-          if [ "$RUNNER_OS" = Windows ]; then part=--no-play; fi
-          ${run:-} python3 tests/smoke.py smoke ${part:-}
-
-      # Known fault: with the software graphics driver of Windows, the window sometimes stops at the
-      # start or at the end. The step shows the fault, and does not fail the job.
-      - name: Playback on Windows (experimental)
-        if: runner.os == 'Windows'
-        continue-on-error: true
-        run: python3 tests/smoke.py smoke --play
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: window-${{ matrix.os }}
-          path: smoke
-          if-no-files-found: ignore
+      - name: Build
+        working-directory: rust
+        run: cargo build --workspace --release
